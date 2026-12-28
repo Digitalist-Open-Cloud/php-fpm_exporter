@@ -18,9 +18,9 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/Digitalist-Open-Cloud/php-fpm_exporter/phpfpm"
 	"github.com/davecgh/go-spew/spew"
 	"github.com/gosuri/uitable"
-	"github.com/hipages/php-fpm_exporter/phpfpm"
 	"github.com/spf13/cobra"
 )
 
@@ -38,7 +38,7 @@ var getCmd = &cobra.Command{
 * php-fpm_exporter get --phpfpm.scrape-uri 127.0.0.1:9000 --phpfpm.scrape-uri 127.0.0.1:9001 [...]
 * php-fpm_exporter get --phpfpm.scrape-uri 127.0.0.1:9000,127.0.0.1:9001,[...]
 `,
-	Run: func(cmd *cobra.Command, args []string) {
+	Run: func(_ *cobra.Command, _ []string) {
 		pm := phpfpm.PoolManager{}
 
 		for _, uri := range scrapeURIs {

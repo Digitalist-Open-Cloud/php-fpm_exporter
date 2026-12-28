@@ -5,7 +5,7 @@ help: ## List targets & descriptions
 	@cat Makefile* | grep -E '^[a-zA-Z_-]+:.*?## .*$$' | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'
 
 deps: ## Get dependencies
-	go get -d -v ./...
+	go mod download
 
 test: ## Run tests
 	go test -short ./...

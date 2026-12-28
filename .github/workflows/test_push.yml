@@ -14,20 +14,20 @@ jobs:
     steps:
 
     - name: Set up Go
-      uses: actions/setup-go@v5.5.0
+      uses: actions/setup-go@v7.1.0
       with:
-        go-version: 1.17
+        go-version: stable
       id: go
 
     - name: Checkout
-      uses: actions/checkout@v3
+      uses: actions/checkout@v7
       with:
         fetch-depth: 0
 
     - name: golangci-lint
-      uses: golangci/golangci-lint-action@v6.5.0
+      uses: golangci/golangci-lint-action@v10.0.0
       with:
-        version: v1.44
+        version: v2.16
 
   test:
     name: Test
@@ -35,43 +35,37 @@ jobs:
     steps:
 
     - name: Setup Go
-      uses: actions/setup-go@v5.5.0
+      uses: actions/setup-go@v7.1.0
       with:
-        go-version: 1.17
+        go-version: stable
       id: go
 
     - name: Checkout
-      uses: actions/checkout@v3
+      uses: actions/checkout@v7
 
     - name: Test
-      run: go test -coverprofile cover.out ./...
-
-    - name: SonarCloud Scan
-      uses: sonarsource/sonarcloud-github-action@master
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      run: go test ./...
 
   image-scan:
     name: Image Scan
     runs-on: ubuntu-latest
     steps:
     - name: Checkout
-      uses: actions/checkout@v3
+      uses: actions/checkout@v7
       with:
         fetch-depth: 0
 
     - name: Setup Go
-      uses: actions/setup-go@v5.5.0
+      uses: actions/setup-go@v7.1.0
       with:
-        go-version: 1.17
+        go-version: stable
       id: go
 
     - name: Run GoReleaser
-      uses: goreleaser/goreleaser-action@v4.3.0
+      uses: goreleaser/goreleaser-action@v7.3.0
       with:
-        version: latest
-        args: release --rm-dist --snapshot
+        version: "~> v2"
+        args: release --clean --snapshot
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -79,7 +73,7 @@ jobs:
       uses: anchore/scan-action@v6.5.0
       id: scan
       with:
-        image: "hipages/php-fpm_exporter:latest"
+        image: "digitalist/php-fpm_exporter:latest"
         acs-report-enable: true
         fail-build: false
 

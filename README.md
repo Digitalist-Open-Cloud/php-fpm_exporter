@@ -1,19 +1,15 @@
 # php-fpm_exporter
 
-![Test](https://github.com/hipages/php-fpm_exporter/workflows/Test/badge.svg)
-[![Go Report Card](https://goreportcard.com/badge/github.com/hipages/php-fpm_exporter)](https://goreportcard.com/report/github.com/hipages/php-fpm_exporter)
-[![GoDoc](https://godoc.org/github.com/hipages/php-fpm_exporter?status.svg)](https://godoc.org/github.com/hipages/php-fpm_exporter)
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=hipages_php-fpm_exporter&metric=alert_status)](https://sonarcloud.io/dashboard?id=hipages_php-fpm_exporter)
-[![Docker Pulls](https://img.shields.io/docker/pulls/hipages/php-fpm_exporter.svg)](https://hub.docker.com/r/hipages/php-fpm_exporter/)
-[![Average time to resolve an issue](http://isitmaintained.com/badge/resolution/hipages/php-fpm_exporter.svg)](http://isitmaintained.com/project/hipages/php-fpm_exporter "Average time to resolve an issue")
-[![Percentage of issues still open](http://isitmaintained.com/badge/open/hipages/php-fpm_exporter.svg)](http://isitmaintained.com/project/hipages/php-fpm_exporter "Percentage of issues still open")
-[![Open Source Helpers](https://www.codetriage.com/hipages/php-fpm_exporter/badges/users.svg)](https://www.codetriage.com/hipages/php-fpm_exporter)
-[![All Contributors](https://img.shields.io/badge/all_contributors-4-orange.svg?style=flat-square)](#contributors)
+[![Test](https://github.com/Digitalist-Open-Cloud/php-fpm_exporter/actions/workflows/test_push.yml/badge.svg)](https://github.com/Digitalist-Open-Cloud/php-fpm_exporter/actions/workflows/test_push.yml)
+[![Release](https://img.shields.io/github/v/release/Digitalist-Open-Cloud/php-fpm_exporter)](https://github.com/Digitalist-Open-Cloud/php-fpm_exporter/releases)
+[![Docker Pulls](https://img.shields.io/docker/pulls/digitalist/php-fpm_exporter.svg)](https://hub.docker.com/r/digitalist/php-fpm_exporter/)
 
 A [prometheus](https://prometheus.io/) exporter for PHP-FPM.
 The exporter connects directly to PHP-FPM and exports the metrics via HTTP.
 
 A webserver such as NGINX or Apache is **NOT** needed!
+
+This is a fork of [hipages/php-fpm_exporter](https://github.com/hipages/php-fpm_exporter).
 
 ## Table of Contents
 
@@ -25,7 +21,6 @@ A webserver such as NGINX or Apache is **NOT** needed!
   * [Why `--phpfpm.fix-process-count`?](#why---phpfpmfix-process-count)
   * [CLI Examples](#cli-examples)
   * [Docker Examples](#docker-examples)
-  * [Kubernetes Example](#kubernetes-example)
 - [Metrics collected](#metrics-collected)
 - [Grafana Dasbhoard for Kubernetes](#grafana-dasbhoard-for-kubernetes)
 - [FAQ](#faq)
@@ -48,7 +43,7 @@ A webserver such as NGINX or Apache is **NOT** needed!
 
 ## Usage
 
-`php-fpm_exporter` is released as [binary](https://github.com/hipages/php-fpm_exporter/releases) and [docker](https://hub.docker.com/r/hipages/php-fpm_exporter/) image.
+`php-fpm_exporter` is released as [binary](https://github.com/Digitalist-Open-Cloud/php-fpm_exporter/releases) and [docker](https://hub.docker.com/r/digitalist/php-fpm_exporter/) image.
 It uses sensible defaults which usually avoids the need to use command parameters or environment variables.
 
 `php-fpm_exporter` supports 2 commands, `get` and `server`.
@@ -108,15 +103,15 @@ If you like to have a more granular reporting please use `phpfpm_process_state`.
 
 * Run docker manually
   ```
-  docker pull hipages/php-fpm_exporter
-  docker run -it --rm -e PHP_FPM_SCRAPE_URI="tcp://127.0.0.1:9000/status,tcp://127.0.0.1:9001/status" hipages/php-fpm_exporter
+  docker pull digitalist/php-fpm_exporter
+  docker run -it --rm -e PHP_FPM_SCRAPE_URI="tcp://127.0.0.1:9000/status,tcp://127.0.0.1:9001/status" digitalist/php-fpm_exporter
   ```
 
 * Run the docker-compose example
   ```
-  git clone git@github.com:hipages/php-fpm_exporter.git
+  git clone https://github.com/Digitalist-Open-Cloud/php-fpm_exporter.git
   cd php-fpm_exporter/test
-  docker-compose -p php-fpm_exporter up
+  docker compose -p php-fpm_exporter up
   ```
   You can now access the following links:
 
@@ -124,10 +119,6 @@ If you like to have a more granular reporting please use `phpfpm_process_state`.
   * php-fpm_exporter metrics: http://127.0.0.1:9253/metrics
 
   [![asciicast](https://asciinema.org/a/1msR8nqAsFdHzROosUb7PiHvf.png)](https://asciinema.org/a/1msR8nqAsFdHzROosUb7PiHvf)
-
-### Kubernetes Example
-
-TBD
 
 ## Metrics collected
 
@@ -190,7 +181,7 @@ There is also a more generic version [here](./grafana/kubernetes-php-fpm.json).
 
 ### E2E Tests
 
-The E2E tests are based on docker-compose and bats-core. Install the required components, e.g. via brew on MacOS:
+The E2E tests are based on Docker Compose and bats-core. Install the required components, e.g. via brew on MacOS:
 
 ```bash
 brew tap kaos/shell
@@ -242,10 +233,6 @@ Thanks goes to these wonderful people ([emoji key](https://github.com/all-contri
 <!-- ALL-CONTRIBUTORS-LIST:END -->
 
 This project follows the [all-contributors](https://github.com/all-contributors/all-contributors) specification. Contributions of any kind welcome!
-
-## Stargazers over time
-
-[![Stargazers over time](https://starchart.cc/hipages/php-fpm_exporter.svg)](https://starchart.cc/hipages/php-fpm_exporter)
 
 ## Alternatives
 

@@ -16,7 +16,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/hipages/php-fpm_exporter/cmd"
+	"github.com/Digitalist-Open-Cloud/php-fpm_exporter/cmd"
 )
 
 var (
